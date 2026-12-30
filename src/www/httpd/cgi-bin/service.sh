@@ -100,7 +100,7 @@ start_onvif()
         HIGHWIDTH="1920"
         HIGHHEIGHT="1080"
     fi
-    if [[ $2 == "yes" ]; then
+    if [[ $2 == "yes" ]]; then
         WATERMARK="&watermark=yes"
     fi
     if [[ $1 == "high" ]]; then
