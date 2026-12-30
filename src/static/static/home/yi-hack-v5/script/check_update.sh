@@ -15,7 +15,7 @@ get_config()
 MAX_RETRY=10
 N_RETRY=0
 
-REMOTE_RELEASE_URL=https://api.github.com/repos/alienatedsec/yi-hack-v5/releases/latest
+REMOTE_RELEASE_URL=https://api.github.com/repos/dreimer1986/yi-hack-v5/releases/latest
 REMOTE_RELEASE_FILE=/tmp/.hackremoterel
 REMOTE_VERSION_FILE=/tmp/.hackremotever
 REMOTE_NEWVERSION_FILE=/tmp/.hacknewver
@@ -32,7 +32,7 @@ if [[ $(get_config CHECK_UPDATES) == "yes" ]] ; then
             # The camera might be connecting to the wifi
             # Keep checking every 5 seconds and increment retry number
             sleep 5
-            ((N_RETRY++))
+            N_RETRY=$((N_RETRY+1))
         fi
         
         [ ! -f $REMOTE_RELEASE_FILE ] && [ $N_RETRY -le $MAX_RETRY ] || break
